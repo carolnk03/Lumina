@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <title>Lumina | Dashboard</title>
+</head>
+
+<body>
+
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
+            <span class="logo-text">Lumina</span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-item active" data-view="dashboard">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="gastos.html" class="nav-item" data-view="gastos">
+                <i class="fa-solid fa-arrow-trend-down"></i>
+                <span>Gastos</span>
+            </a>
+            <a href="receitas.html" class="nav-item" data-view="receitas">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+                <span>Receitas</span>
+            </a>
+            <a href="relatorios.html" class="nav-item" data-view="relatorios">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Relatórios</span>
+            </a>
+            <a href="#" class="nav-item" data-view="configuracoes">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="greeting">
+                <h1>Olá, Caroline <span class="wave"><i class="fa-regular fa-hand"></i></span></h1>
+                <p>Bem-vinda de volta!</p>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="icon-btn" aria-label="Notificações">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="badge"></span>
+                </button>
+                <div class="user-chip">
+                    <div class="avatar">CN</div>
+                    <span class="user-name">Caroline Naomi</span>
+                    <i class="fa-solid fa-chevron-down chip-caret"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="cards-grid">
+            <div class="finance-card">
+                <div class="card-icon icon-balance">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <div class="card-body">
+                    <span class="card-label">Saldo Total</span>
+                    <span class="card-value" id="saldoTotal">R$ 0,00</span>
+                    <span class="card-growth" id="saldoInfo">
+                        Nenhuma movimentação ainda
+                    </span>
+                </div>
+            </div>
+
+            <div class="finance-card">
+                <div class="card-icon icon-income">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div class="card-body">
+                    <span class="card-label">Receitas</span>
+                    <span class="card-value" id="totalReceitas">R$ 0,00</span>
+                    <span class="card-growth" id="receitasInfo">
+                        Nenhuma receita cadastrada
+                    </span>
+                </div>
+            </div>
+
+            <div class="finance-card">
+                <div class="card-icon icon-expense">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+
+                <div class="card-body">
+                    <span class="card-label">Gastos</span>
+                    <span class="card-value" id="totalGastos">R$ 0,00</span>
+                    <span class="card-growth" id="gastosInfo">
+                        Nenhum gasto cadastrado
+                    </span>
+                </div>
+            </div>
+
+            <div class="finance-card">
+                <div class="card-icon icon-savings">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+
+                <div class="card-body">
+                    <span class="card-label">Economia do mês</span>
+                    <span class="card-value" id="economiaMes">R$ 0,00</span>
+                    <span class="card-growth" id="economiaInfo">
+                        Adicione receitas e gastos
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <div class="panel main-chart-panel">
+                <div class="panel-header">
+                    <h2>Evolução Financeira</h2>
+                    <div class="legend">
+                        <span class="legend-item"><i class="dot dot-income"></i>Receitas</span>
+                        <span class="legend-item"><i class="dot dot-expense"></i>Gastos</span>
+                    </div>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel category-panel">
+                <div class="panel-header">
+                    <h2>Gastos por Categoria</h2>
+                </div>
+                <div class="chart-wrap doughnut-wrap">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <ul class="category-legend" id="categoryLegend"></ul>
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+            <div class="panel transactions-panel">
+                <div class="panel-header">
+                    <h2>Últimas Transações</h2>
+                    <a href="#" class="see-all">Ver todas</a>
+                </div>
+                <div class="table-scroll">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Nome</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel goal-panel">
+                <div class="panel-header">
+                    <h2>Meta Financeira</h2>
+                </div>
+                <p class="goal-subtitle">Meta de economia</p>
+                <div class="goal-progress">
+                    <div class="goal-progress-bar" id="goalProgressBar"></div>
+                </div>
+                <div class="goal-values">
+                    <span><strong>R$ 850</strong> de R$ 1.200</span>
+                    <span class="goal-percent">71%</span>
+                </div>
+                <p class="goal-hint">Faltam R$ 350 para bater sua meta deste mês. Continue assim!</p>
+            </div>
+        </section>
+
+    </main>
+
+    <button class="fab" id="fab" aria-label="Adicionar gasto">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Adicionar Gasto</h2>
+                <button class="modal-close" id="modalClose" aria-label="Fechar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="expenseForm">
+                <input type="text" placeholder="Nome do gasto" required>
+                <input type="number" placeholder="Valor (R$)" step="0.01" required>
+                <select required>
+                    <option value="" disabled selected>Categoria</option>
+                    <option>Mercado</option>
+                    <option>Alimentação</option>
+                    <option>Transporte</option>
+                    <option>Saúde</option>
+                    <option>Lazer</option>
+                    <option>Outros</option>
+                </select>
+                <input type="date" required>
+                <button type="submit">Salvar gasto</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Lumina | Página de cadastro</title>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form action="dashboard.html" method="GET">
+                <h1>Crie uma conta</h1>
+
+                <div class="social-icons">
+                    <a href="#" class="icon">
+                        <i class="fa-brands fa-google"></i>
+                    </a>
+                    <a href="#" class="icon">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="icon">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+
+                <span>ou use seu e-mail para registrar</span>
+
+                <input type="text" name="nome" placeholder="Nome" required>
+
+                <input type="email" name="email" placeholder="Email" required>
+
+                <input type="password" name="senha" placeholder="Senha" required>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+        
+        <div class="form-container sign-in">
+            <form action="dashboard.html" method="GET">
+                <h1>Entrar na conta</h1>
+
+                <div class="social-icons">
+                    <a href="#" class="icon">
+                        <i class="fa-brands fa-google"></i>
+                    </a>
+                    <a href="#" class="icon">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="icon">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+
+                <span>ou use seu e-mail</span>
+
+                <input type="email" name="email" placeholder="Email" required>
+
+                <input type="password" name="senha" placeholder="Senha" required>
+
+                <a href="#">Esqueceu a senha?</a>
+
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Bem-vindo de volta!</h1>
+                    <p>Acesse sua conta e continue acompanhando suas finanças de forma simples e segura</p>
+                    <button class="hidden" id="login">Entrar</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Olá, seja bem-vindo!</h1>
+                    <p>Crie sua conta para acompanhar seus gastos, organizar seu orçamento e tomar decisões com mais confiança</p>
+                    <button class="hidden" id="register">Cadastrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
