@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumina - Controle de Finanças</title>
+  <title>Lumina | Tela inicial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     /* ===== RESET E BASE ===== */
     * {
@@ -21,17 +21,71 @@
 
     body {
       font-family: 'Montserrat', sans-serif;
-      background-color: #f4f8ff;
-      color: #1a2b4c;
-      padding-top: 90px; /* espaço para o header fixo */
+      background-color: #050d24;
+      color: #eaf1ff;
+      padding-top: 80px;
+      overflow-x: hidden;
     }
 
     :root {
       --azul-principal: #4986ff;
       --azul-escuro: #0d1b3e;
+      --azul-profundo: #050d24;
       --azul-medio: #1e3a8a;
       --turquesa: #81dbd9;
       --branco: #ffffff;
+      --gradiente-1: linear-gradient(135deg, #4986ff 0%, #81dbd9 100%);
+      --gradiente-2: linear-gradient(135deg, #1e3a8a 0%, #4986ff 100%);
+      --gradiente-3: linear-gradient(180deg, #050d24 0%, #0d1b3e 100%);
+    }
+
+    /* ===== FUNDO ANIMADO (aurora) ===== */
+    .aurora {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .aurora::before,
+    .aurora::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+    }
+
+    .aurora::before {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, #4986ff 0%, transparent 70%);
+      top: -200px;
+      left: -200px;
+      animation: float1 18s ease-in-out infinite;
+    }
+
+    .aurora::after {
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, #81dbd9 0%, transparent 70%);
+      bottom: -250px;
+      right: -250px;
+      animation: float2 22s ease-in-out infinite;
+    }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(120px, 80px) scale(1.15); }
+    }
+
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-100px, -90px) scale(1.2); }
     }
 
     /* ===== HEADER FIXO ===== */
@@ -40,14 +94,22 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 90px;
-      background-color: var(--azul-escuro);
+      height: 80px;
+      background: rgba(5, 13, 36, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0 60px;
       z-index: 1000;
-      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.25);
+      border-bottom: 1px solid rgba(73, 134, 255, 0.15);
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      background: rgba(5, 13, 36, 0.95);
+      box-shadow: 0 4px 30px rgba(73, 134, 255, 0.15);
     }
 
     /* ===== LOGO ===== */
@@ -55,6 +117,7 @@
       display: flex;
       align-items: flex-end;
       gap: 8px;
+      text-decoration: none;
     }
 
     .logo-bars {
@@ -67,43 +130,65 @@
 
     .bar {
       width: 9px;
-      border-radius: 3px 3px 0 0;
+      transform-origin: bottom;
+      animation: growBar 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
     }
 
     .bar-1 {
       height: 15px;
       background-color: var(--azul-principal);
+      animation-delay: 0.1s;
+      box-shadow: 0 0 12px rgba(73, 134, 255, 0.6);
     }
 
     .bar-2 {
       height: 28px;
       background-color: var(--turquesa);
+      animation-delay: 0.25s;
+      box-shadow: 0 0 12px rgba(129, 219, 217, 0.6);
     }
 
     .bar-3 {
       height: 42px;
       background-color: var(--branco);
+      animation-delay: 0.4s;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
     }
 
-    /* Seta subindo sobre as barras */
+    @keyframes growBar {
+      from { transform: scaleY(0); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
     .logo-arrow {
       position: absolute;
-      top: -8px;
-      left: 0;
+      top: -12px;
+      left: -7px;
       width: 100%;
       height: 40px;
       pointer-events: none;
     }
 
+    .logo-arrow path {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: drawArrow 1.5s ease-out 0.6s forwards;
+    }
+
+    @keyframes drawArrow {
+      to { stroke-dashoffset: 0; }
+    }
+
     .logo-text {
       font-family: 'Montserrat', sans-serif;
       color: var(--branco);
-      font-size: 26px;
-      font-weight: 600;
+      font-size: 30px;
+      font-weight: 700;
       letter-spacing: 0.5px;
-      margin-left: -34px;
-      margin-bottom: 2px;
+      margin-left: -4px;
+      margin-bottom: -6px;
       z-index: 2;
+      text-shadow: 0 0 20px rgba(73, 134, 255, 0.6);
     }
 
     /* ===== NAVEGAÇÃO ===== */
@@ -116,172 +201,399 @@
 
     nav a {
       text-decoration: none;
-      color: var(--branco);
+      color: #c7d4ea;
       font-size: 16px;
       font-weight: 500;
+      position: relative;
       transition: color 0.3s ease;
     }
 
-    nav a:hover {
-      color: var(--turquesa);
+    nav a:not(.btn-entrar)::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradiente-1);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav a:not(.btn-entrar):hover {
+      color: var(--branco);
+    }
+
+    nav a:not(.btn-entrar):hover::after {
+      width: 100%;
     }
 
     .btn-entrar {
-      background-color: var(--azul-principal);
+      background: var(--gradiente-2);
       padding: 10px 24px;
       border-radius: 8px;
       color: var(--branco);
       font-weight: 600;
-      transition: background 0.3s ease, transform 0.2s ease;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(73, 134, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-entrar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      transition: left 0.5s ease;
     }
 
     .btn-entrar:hover {
-      background-color: #3a70d8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(73, 134, 255, 0.5);
       color: var(--branco);
-      transform: translateY(-1px);
+    }
+
+    .btn-entrar:hover::before {
+      left: 100%;
     }
 
     /* ===== BANNER ===== */
     .banner {
+      position: relative;
       text-align: center;
-      padding: 100px 20px 80px;
-      background: linear-gradient(180deg, #eaf1ff 0%, #f4f8ff 100%);
+      padding: 140px 20px 120px;
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(73, 134, 255, 0.15) 0%, transparent 60%);
+      pointer-events: none;
     }
 
     .banner h1 {
-      font-size: 52px;
-      font-weight: 800;
-      color: var(--azul-escuro);
-      max-width: 900px;
+      font-size: 62px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 0%, #81dbd9 50%, #4986ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 950px;
       margin: 0 auto 25px;
-      line-height: 1.2;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      animation: fadeUp 1s ease-out both;
+      position: relative;
     }
 
     .banner p {
       font-size: 20px;
       font-weight: 400;
-      color: #44546a;
+      color: #a9bcd9;
       max-width: 700px;
-      margin: 0 auto 40px;
+      margin: 0 auto 45px;
       line-height: 1.6;
+      animation: fadeUp 1s ease-out 0.2s both;
+      position: relative;
     }
 
     .btn-comecar {
-      display: inline-block;
-      background-color: var(--azul-principal);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gradiente-1);
       color: var(--branco);
       font-family: 'Montserrat', sans-serif;
       font-size: 18px;
-      font-weight: 600;
-      padding: 16px 42px;
-      border-radius: 10px;
+      font-weight: 700;
+      padding: 18px 46px;
+      border-radius: 12px;
       text-decoration: none;
-      transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-      box-shadow: 0 6px 18px rgba(73, 134, 255, 0.35);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(73, 134, 255, 0.4);
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 1s ease-out 0.4s both;
+      background-size: 200% 200%;
     }
 
     .btn-comecar:hover {
-      background-color: #3a70d8;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(73, 134, 255, 0.45);
+      transform: translateY(-4px) scale(1.03);
+      background-position: 100% 0;
+    }
+
+    .btn-comecar svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-comecar:hover svg {
+      transform: translateX(5px);
+    }
+
+    .btn-comecar:hover::before {
+      left: 100%;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Indicador de scroll */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator svg {
+      width: 28px;
+      height: 28px;
+      stroke: #4986ff;
+      opacity: 0.7;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
     }
 
     /* ===== SEÇÕES ===== */
     section {
-      padding: 80px 40px;
+      padding: 100px 40px;
+      position: relative;
     }
 
     .section-title {
       text-align: center;
-      font-size: 38px;
-      font-weight: 700;
-      color: var(--azul-escuro);
-      margin-bottom: 50px;
+      font-size: 44px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, #81dbd9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 60px;
+      letter-spacing: -0.5px;
     }
 
-    /* Por quê usar - Grid de cards */
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== POR QUÊ USAR - Grid de cards ===== */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 30px;
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
+      perspective: 1000px;
     }
 
     .card {
-      background-color: var(--branco);
-      padding: 35px 30px;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(73, 134, 255, 0.1);
-      border-top: 4px solid var(--azul-principal);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.4) 0%, rgba(13, 27, 62, 0.6) 100%);
+      padding: 40px 30px;
+      border-radius: 18px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(73, 134, 255, 0.2);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gradiente-1);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(73, 134, 255, 0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::after {
+      opacity: 1;
     }
 
     .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 30px rgba(73, 134, 255, 0.2);
+      transform: translateY(-10px);
+      border-color: rgba(129, 219, 217, 0.5);
+      box-shadow: 0 20px 50px rgba(73, 134, 255, 0.3);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--gradiente-1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(73, 134, 255, 0.4);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .card-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: #050d24;
+      stroke-width: 2.2;
     }
 
     .card p {
       font-size: 16px;
       font-weight: 500;
-      color: #2c3e5c;
+      color: #d6e2f7;
       line-height: 1.6;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Como funciona - Passos */
+    /* ===== COMO FUNCIONA ===== */
     .passos {
-      max-width: 800px;
+      max-width: 850px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 25px;
+      position: relative;
     }
 
     .passo {
       display: flex;
       align-items: center;
-      gap: 25px;
-      background-color: var(--branco);
-      padding: 25px 30px;
-      border-radius: 14px;
-      box-shadow: 0 4px 18px rgba(73, 134, 255, 0.1);
-      border-left: 5px solid var(--turquesa);
+      gap: 30px;
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.35) 0%, rgba(13, 27, 62, 0.55) 100%);
+      padding: 30px 35px;
+      border-radius: 18px;
+      border: 1px solid rgba(73, 134, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .passo::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: var(--gradiente-1);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.5s ease;
+    }
+
+    .passo:hover::before {
+      transform: scaleY(1);
+    }
+
+    .passo:hover {
+      transform: translateX(10px);
+      border-color: rgba(129, 219, 217, 0.5);
+      box-shadow: 0 15px 40px rgba(73, 134, 255, 0.25);
     }
 
     .passo .numero {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--azul-principal);
-      min-width: 50px;
+      font-size: 42px;
+      font-weight: 900;
+      background: var(--gradiente-1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      min-width: 70px;
       text-align: center;
+      line-height: 1;
+      transition: transform 0.4s ease;
+    }
+
+    .passo:hover .numero {
+      transform: scale(1.15);
     }
 
     .passo p {
       font-size: 18px;
       font-weight: 500;
-      color: #2c3e5c;
+      color: #d6e2f7;
     }
 
-    /* Dispositivos */
+    /* ===== DISPOSITIVOS ===== */
     .dispositivos {
       text-align: center;
-      background: linear-gradient(135deg, #eaf1ff 0%, #dce8ff 100%);
+      background: radial-gradient(ellipse at center, rgba(73, 134, 255, 0.08) 0%, transparent 70%);
     }
 
     .dispositivos p {
       font-size: 20px;
-      font-weight: 500;
-      color: #2c3e5c;
+      font-weight: 400;
+      color: #a9bcd9;
       max-width: 650px;
-      margin: 0 auto 40px;
+      margin: 0 auto 50px;
       line-height: 1.6;
     }
 
     .dispositivos-icones {
       display: flex;
       justify-content: center;
-      gap: 60px;
+      gap: 80px;
       flex-wrap: wrap;
     }
 
@@ -289,23 +601,83 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 15px;
-      color: var(--azul-medio);
+      gap: 18px;
+      color: #d6e2f7;
       font-weight: 600;
       font-size: 16px;
+      transition: transform 0.4s ease;
+      cursor: pointer;
+    }
+
+    .dispositivo-item:hover {
+      transform: translateY(-8px);
+    }
+
+    .dispositivo-icon-wrapper {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(30, 58, 138, 0.5) 0%, rgba(13, 27, 62, 0.7) 100%);
+      border: 1px solid rgba(73, 134, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(73, 134, 255, 0.2);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dispositivo-icon-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradiente-1);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .dispositivo-item:hover .dispositivo-icon-wrapper {
+      box-shadow: 0 15px 45px rgba(73, 134, 255, 0.5);
+      border-color: var(--turquesa);
+    }
+
+    .dispositivo-item:hover .dispositivo-icon-wrapper::before {
+      opacity: 0.15;
     }
 
     .dispositivo-item svg {
-      width: 70px;
-      height: 70px;
-      stroke: var(--azul-principal);
+      width: 55px;
+      height: 55px;
+      stroke: #81dbd9;
+      stroke-width: 1.6;
+      position: relative;
+      z-index: 1;
+      transition: stroke 0.4s ease;
+    }
+
+    .dispositivo-item:hover svg {
+      stroke: #ffffff;
     }
 
     /* ===== RODAPÉ ===== */
     footer {
-      background-color: var(--azul-escuro);
+      background: linear-gradient(180deg, #050d24 0%, #0a1533 100%);
       color: var(--branco);
-      padding: 50px 40px 25px;
+      padding: 70px 40px 30px;
+      border-top: 1px solid rgba(73, 134, 255, 0.15);
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: var(--gradiente-1);
     }
 
     .footer-conteudo {
@@ -314,119 +686,141 @@
       align-items: flex-start;
       flex-wrap: wrap;
       gap: 40px;
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
     .footer-logo .logo-text {
-      margin-left: 0;
+      margin-left: -4px;
     }
 
     .footer-col h4 {
       font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 15px;
-      color: var(--turquesa);
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: var(--gradiente-1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .footer-col ul {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .footer-col a {
-      color: #c7d4ea;
+      color: #8fa3c4;
       text-decoration: none;
       font-size: 14px;
-      transition: color 0.3s ease;
+      transition: all 0.3s ease;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-col a::before {
+      content: '→';
+      position: absolute;
+      left: -20px;
+      opacity: 0;
+      transition: all 0.3s ease;
+      color: var(--turquesa);
     }
 
     .footer-col a:hover {
       color: var(--branco);
+      transform: translateX(20px);
+    }
+
+    .footer-col a:hover::before {
+      opacity: 1;
+      left: -18px;
     }
 
     .footer-bottom {
       text-align: center;
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      margin-top: 50px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 13px;
-      color: #8fa3c4;
+      color: #6b7f9e;
+    }
+
+    .footer-bottom span {
+      background: var(--gradiente-1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
     }
 
     /* ===== RESPONSIVO ===== */
+    @media (max-width: 900px) {
+      .banner h1 { font-size: 44px; }
+      .section-title { font-size: 34px; }
+    }
+
     @media (max-width: 768px) {
-      body {
-        padding-top: 80px;
-      }
+      body { padding-top: 70px; }
 
       header {
-        height: 80px;
+        height: 70px;
         padding: 0 20px;
       }
 
-      nav ul {
-        gap: 18px;
-      }
+      nav ul { gap: 18px; }
 
-      nav a {
-        font-size: 14px;
-      }
+      nav a { font-size: 14px; }
 
-      .btn-entrar {
-        padding: 8px 16px;
-      }
+      .btn-entrar { padding: 8px 16px; }
 
-      .banner h1 {
-        font-size: 34px;
-      }
+      .banner h1 { font-size: 34px; letter-spacing: -0.5px; }
+      .banner p { font-size: 17px; }
+      .banner { min-height: 80vh; padding: 100px 20px 80px; }
 
-      .banner p {
-        font-size: 17px;
-      }
+      .section-title { font-size: 28px; }
 
-      .section-title {
-        font-size: 28px;
-      }
-
-      section {
-        padding: 60px 20px;
-      }
+      section { padding: 70px 20px; }
 
       .passo {
         flex-direction: column;
         text-align: center;
         gap: 12px;
+        padding: 25px 20px;
       }
 
-      .dispositivos-icones {
-        gap: 35px;
+      .passo .numero { min-width: auto; }
+
+      .dispositivos-icones { gap: 40px; }
+
+      .dispositivo-icon-wrapper {
+        width: 90px;
+        height: 90px;
       }
+
+      .dispositivo-item svg { width: 45px; height: 45px; }
     }
 
     @media (max-width: 500px) {
-      nav ul {
-        gap: 10px;
-      }
-      nav a {
-        font-size: 12px;
-      }
-      .logo-text {
-        font-size: 20px;
-      }
+      nav ul { gap: 10px; }
+      nav a { font-size: 12px; }
+      .logo-text { font-size: 20px; }
+      .btn-comecar { font-size: 16px; padding: 15px 32px; }
+      .banner h1 { font-size: 28px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- ===== FUNDO ANIMADO ===== -->
+  <div class="aurora"></div>
+
   <!-- ===== HEADER FIXO ===== -->
-  <header>
-    <!-- Logo -->
-    <a href="index.html" class="logo" style="text-decoration:none;">
+  <header id="header">
+    <a href="#banner" class="logo">
       <div class="logo-bars">
-        <!-- Seta subindo -->
         <svg class="logo-arrow" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M2 30 L20 18 L32 24 L52 4" stroke="#81dbd9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M42 4 L52 4 L52 14" stroke="#81dbd9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -438,10 +832,9 @@
       <span class="logo-text">umina</span>
     </a>
 
-    <!-- Navegação -->
     <nav>
       <ul>
-        <li><a href="index.html">Início</a></li>
+        <li><a href="#banner">Início</a></li>
         <li><a href="#recursos">Recursos</a></li>
         <li><a href="#entrar" class="btn-entrar">Entrar</a></li>
       </ul>
@@ -449,26 +842,57 @@
   </header>
 
   <!-- ===== BANNER ===== -->
-  <section class="banner">
+  <section class="banner" id="banner">
     <h1>Organize suas finanças de forma simples</h1>
     <p>Tenha controle das suas receitas, despesas e saldo em um só lugar</p>
-    <a href="index.html" class="btn-comecar">Começar agora</a>
+    <a href="index.html" class="btn-comecar">
+      Começar agora
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      </svg>
+    </a>
+
+    <div class="scroll-indicator">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+      </svg>
+    </div>
   </section>
 
   <!-- ===== POR QUÊ USAR LUMINA ===== -->
   <section id="recursos">
-    <h2 class="section-title">Por quê usar Lumina?</h2>
+    <h2 class="section-title reveal">Por quê usar Lumina?</h2>
     <div class="cards-grid">
-      <div class="card">
+      <div class="card reveal">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
         <p>Registre suas receitas e despesas de maneira simples</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+          </svg>
+        </div>
         <p>Acompanhe suas finanças através de gráficos e indicadores</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
+          </svg>
+        </div>
         <p>Tenha suas informações financeiras reunidas em um único lugar</p>
       </div>
-      <div class="card">
+      <div class="card reveal">
+        <div class="card-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
         <p>Mantenha suas informações organizadas e acessíveis dentro da plataforma</p>
       </div>
     </div>
@@ -476,17 +900,17 @@
 
   <!-- ===== COMO FUNCIONA ===== -->
   <section>
-    <h2 class="section-title">Como funciona?</h2>
+    <h2 class="section-title reveal">Como funciona?</h2>
     <div class="passos">
-      <div class="passo">
+      <div class="passo reveal">
         <span class="numero">1</span>
         <p>Crie sua conta</p>
       </div>
-      <div class="passo">
+      <div class="passo reveal">
         <span class="numero">2</span>
         <p>Adicione suas receitas e despesas</p>
       </div>
-      <div class="passo">
+      <div class="passo reveal">
         <span class="numero">3</span>
         <p>Acompanhe seus resultados e entenda para onde seu dinheiro está indo</p>
       </div>
@@ -495,31 +919,33 @@
 
   <!-- ===== DISPONÍVEL EM QUALQUER DISPOSITIVO ===== -->
   <section class="dispositivos">
-    <h2 class="section-title">Disponível em qualquer dispositivo</h2>
-    <p>Acesse o Lumina pelo computador ou pelo celular, onde e quando quiser, com a mesma experiência.</p>
+    <h2 class="section-title reveal">Disponível em qualquer dispositivo</h2>
+    <p class="reveal">Acesse o Lumina pelo computador ou pelo celular, onde e quando quiser, com a mesma experiência.</p>
     <div class="dispositivos-icones">
-      <!-- Ícone Computador -->
-      <div class="dispositivo-item">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
-        </svg>
+      <div class="dispositivo-item reveal">
+        <div class="dispositivo-icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+          </svg>
+        </div>
         <span>Computadores</span>
       </div>
-      <!-- Ícone Celular -->
-      <div class="dispositivo-item">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
-        </svg>
+      <div class="dispositivo-item reveal">
+        <div class="dispositivo-icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+          </svg>
+        </div>
         <span>Celulares</span>
       </div>
     </div>
   </section>
 
   <!-- ===== RODAPÉ ===== -->
-  <footer>
+  <footer id="entrar">
     <div class="footer-conteudo">
       <div class="footer-logo">
-        <a href="index.html" class="logo" style="text-decoration:none;">
+        <a href="#banner" class="logo">
           <div class="logo-bars">
             <svg class="logo-arrow" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M2 30 L20 18 L32 24 L52 4" stroke="#81dbd9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -536,9 +962,9 @@
       <div class="footer-col">
         <h4>Navegação</h4>
         <ul>
-          <li><a href="index.html">Início</a></li>
+          <li><a href="#banner">Início</a></li>
           <li><a href="#recursos">Recursos</a></li>
-          <li><a href="#entrar">Entrar</a></li>
+          <li><a href="index.html">Entrar</a></li>
         </ul>
       </div>
 
@@ -553,9 +979,40 @@
     </div>
 
     <div class="footer-bottom">
-      &copy; 2025 Lumina. Todos os direitos reservados.
+      &copy; 2025 <span>Lumina</span>. Todos os direitos reservados.
     </div>
   </footer>
+
+  <!-- ===== SCRIPT: SCROLL REVEAL E HEADER ===== -->
+  <script>
+    // Header muda ao rolar
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Scroll reveal (elementos aparecem ao entrar na tela)
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('active');
+          }, index * 120);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
