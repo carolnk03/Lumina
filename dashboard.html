@@ -10,7 +10,6 @@
 </head>
 
 <body>
-
     <button class="hamburger" id="hamburger" aria-label="Abrir menu">
         <i class="fa-solid fa-bars"></i>
     </button>
@@ -18,8 +17,36 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="logo">
-            <div class="logo-mark"><i class="fa-solid fa-bolt"></i></div>
-            <span class="logo-text">Lumina</span>
+            <div class="logo-bars">
+
+                <svg class="logo-arrow"
+                    viewBox="0 0 60 40"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+
+                    <path
+                        d="M2 30 L20 18 L32 24 L52 4"
+                        stroke="#81dbd9"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+
+                    <path
+                        d="M42 4 L52 4 L52 14"
+                        stroke="#81dbd9"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round" />
+
+                </svg>
+
+                <div class="bar bar-1"></div>
+                <div class="bar bar-2"></div>
+                <div class="bar bar-3"></div>
+
+            </div>
+
+            <span class="logo-text">umina</span>
         </div>
 
         <nav class="nav-menu">
@@ -57,7 +84,11 @@
 
         <header class="topbar">
             <div class="greeting">
-                <h1>Olá, Caroline <span class="wave"><i class="fa-regular fa-hand"></i></span></h1>
+                <h1>Olá, <span id="userGreeting">Usuário</span>
+                    <span class="wave">
+                        <i class="fa-regular fa-hand"></i>
+                    </span>
+                </h1>
                 <p>Bem-vinda de volta!</p>
             </div>
 
@@ -67,8 +98,8 @@
                     <span class="badge"></span>
                 </button>
                 <div class="user-chip">
-                    <div class="avatar">CN</div>
-                    <span class="user-name">Caroline Naomi</span>
+                    <div class="avatar" id="userAvatar">U</div>
+                    <span class="user-name" id="userName">Usuário</span>
                     <i class="fa-solid fa-chevron-down chip-caret"></i>
                 </div>
             </div>
@@ -189,10 +220,18 @@
                     <div class="goal-progress-bar" id="goalProgressBar"></div>
                 </div>
                 <div class="goal-values">
-                    <span><strong>R$ 850</strong> de R$ 1.200</span>
-                    <span class="goal-percent">71%</span>
+                    <span>
+                        <strong id="goalCurrent">R$ 0,00</strong>
+                        de
+                        <span id="goalTarget">R$ 0,00</span>
+                    </span>
+
+                    <span class="goal-percent" id="goalPercent">0%</span>
                 </div>
-                <p class="goal-hint">Faltam R$ 350 para bater sua meta deste mês. Continue assim!</p>
+
+                <p class="goal-hint" id="goalHint">
+                    Defina uma meta financeira para começar.
+                </p>
             </div>
         </section>
 
@@ -211,18 +250,35 @@
                 </button>
             </div>
             <form id="expenseForm">
-                <input type="text" placeholder="Nome do gasto" required>
-                <input type="number" placeholder="Valor (R$)" step="0.01" required>
-                <select required>
+                <input
+                    type="text"
+                    name="nome"
+                    placeholder="Nome do gasto"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    type="number"
+                    name="valor"
+                    placeholder="Valor (R$)"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <select name="categoria" required>
                     <option value="" disabled selected>Categoria</option>
-                    <option>Mercado</option>
-                    <option>Alimentação</option>
-                    <option>Transporte</option>
-                    <option>Saúde</option>
-                    <option>Lazer</option>
-                    <option>Outros</option>
+                    <option value="mercado">Mercado</option>
+                    <option value="alimentacao">Alimentação</option>
+                    <option value="transporte">Transporte</option>
+                    <option value="saude">Saúde</option>
+                    <option value="lazer">Lazer</option>
+                    <option value="outros">Outros</option>
                 </select>
-                <input type="date" required>
+
+                <input type="date" name="data" required>
+                <p id="expenseMessage" role="status"></p>
                 <button type="submit">Salvar gasto</button>
             </form>
         </div>
@@ -231,5 +287,4 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
-
 </html>
